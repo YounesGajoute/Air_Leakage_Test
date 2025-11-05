@@ -1,0 +1,10 @@
+{
+    "test_mode": "reference",
+    "default_mode": "sequential",
+    "manual_mode_enabled": true,
+    "reference_mode_enabled": true,
+    "sequential_mode_enabled": true,
+    "allow_mode_switching": true,
+    "require_admin_to_switch": true,
+    "show_mode_warning": true
+}

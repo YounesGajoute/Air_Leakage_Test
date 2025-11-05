@@ -1,0 +1,7 @@
+#!/bin/bash
+# Start Chromium in kiosk mode
+
+export DISPLAY=:0
+xhost +local: 2>/dev/null || true
+
+chromium --kiosk --start-fullscreen --app=http://localhost:5174 --noerrdialogs --disable-infobars --incognito --touch-events=enabled

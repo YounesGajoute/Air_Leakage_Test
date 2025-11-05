@@ -1,0 +1,42 @@
+# Udev rules for Air Leakage Test System USB device detection
+# This ensures USB devices are properly detected and accessible
+
+# Auto-mount USB devices to /media/usb* with proper permissions
+# Supports FAT32, NTFS, and ext4 filesystems
+
+# USB Storage devices - FAT32/VFAT
+KERNEL=="sd[b-z][0-9]*", SUBSYSTEM=="block", ACTION=="add", ENV{ID_FS_TYPE}=="vfat", \
+  ENV{ID_FS_LABEL}!="", RUN+="/usr/bin/mkdir -p /media/%E{ID_FS_LABEL}", \
+  RUN+="/bin/mount -t vfat -o rw,uid=1000,gid=1000,umask=0000 /dev/%k /media/%E{ID_FS_LABEL}"
+
+KERNEL=="sd[b-z][0-9]*", SUBSYSTEM=="block", ACTION=="add", ENV{ID_FS_TYPE}=="vfat", \
+  ENV{ID_FS_LABEL}=="", RUN+="/usr/bin/mkdir -p /media/usb-%k", \
+  RUN+="/bin/mount -t vfat -o rw,uid=1000,gid=1000,umask=0000 /dev/%k /media/usb-%k"
+
+# USB Storage devices - NTFS
+KERNEL=="sd[b-z][0-9]*", SUBSYSTEM=="block", ACTION=="add", ENV{ID_FS_TYPE}=="ntfs", \
+  ENV{ID_FS_LABEL}!="", RUN+="/usr/bin/mkdir -p /media/%E{ID_FS_LABEL}", \
+  RUN+="/bin/mount -t ntfs-3g -o rw,uid=1000,gid=1000,umask=0000 /dev/%k /media/%E{ID_FS_LABEL}"
+
+KERNEL=="sd[b-z][0-9]*", SUBSYSTEM=="block", ACTION=="add", ENV{ID_FS_TYPE}=="ntfs", \
+  ENV{ID_FS_LABEL}=="", RUN+="/usr/bin/mkdir -p /media/usb-%k", \
+  RUN+="/bin/mount -t ntfs-3g -o rw,uid=1000,gid=1000,umask=0000 /dev/%k /media/usb-%k"
+
+# USB Storage devices - ext4
+KERNEL=="sd[b-z][0-9]*", SUBSYSTEM=="block", ACTION=="add", ENV{ID_FS_TYPE}=="ext4", \
+  ENV{ID_FS_LABEL}!="", RUN+="/usr/bin/mkdir -p /media/%E{ID_FS_LABEL}", \
+  RUN+="/bin/mount -t ext4 -o rw,uid=1000,gid=1000 /dev/%k /media/%E{ID_FS_LABEL}"
+
+KERNEL=="sd[b-z][0-9]*", SUBSYSTEM=="block", ACTION=="add", ENV{ID_FS_TYPE}=="ext4", \
+  ENV{ID_FS_LABEL}=="", RUN+="/usr/bin/mkdir -p /media/usb-%k", \
+  RUN+="/bin/mount -t ext4 -o rw,uid=1000,gid=1000 /dev/%k /media/usb-%k"
+
+# Unmount on removal
+KERNEL=="sd[b-z][0-9]*", SUBSYSTEM=="block", ACTION=="remove", \
+  RUN+="/bin/umount -l /media/usb-%k 2>/dev/null || /bin/umount -l /media/* 2>/dev/null || true"
+
+# Ensure media directory exists and has correct permissions
+ACTION=="add", SUBSYSTEM=="block", KERNEL=="sd[b-z][0-9]*", \
+  RUN+="/bin/mkdir -p /media", \
+  RUN+="/bin/chmod 755 /media"
+

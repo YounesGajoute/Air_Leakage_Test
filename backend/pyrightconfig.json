@@ -1,0 +1,23 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "/home/bot/Multi_Chamber_Test_Kiosk_UI/Air_Leakage_Test/backend",
+      "pythonVersion": "3.13",
+      "pythonPlatform": "Linux",
+      "venvPath": "/home/bot/Multi_Chamber_Test_Kiosk_UI/Air_Leakage_Test/backend",
+      "venv": "venv"
+    }
+  ],
+  "typeCheckingMode": "basic",
+  "reportMissingImports": "warning",
+  "reportMissingTypeStubs": false,
+  "include": [
+    "."
+  ],
+  "exclude": [
+    "**/__pycache__",
+    "**/node_modules",
+    "**/venv",
+    "**/.venv"
+  ]
+}

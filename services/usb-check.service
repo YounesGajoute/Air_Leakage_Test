@@ -1,0 +1,22 @@
+[Unit]
+Description=Periodic USB Device Check for Air Leakage Test System
+Documentation=file:///home/bot/Multi_Chamber_Test_Kiosk_UI/Air_Leakage_Test/services/README.md
+After=network.target
+Requires=air-leakage-test.service
+
+[Service]
+Type=simple
+User=bot
+Group=bot
+WorkingDirectory=/home/bot/Multi_Chamber_Test_Kiosk_UI/Air_Leakage_Test/backend
+Environment="PATH=/home/bot/Multi_Chamber_Test_Kiosk_UI/Air_Leakage_Test/backend/venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/bin/bash -c 'while true; do /home/bot/Multi_Chamber_Test_Kiosk_UI/Air_Leakage_Test/services/check-usb-status.sh; sleep 30; done'
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=usb-check
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,26 @@
+# FastAPI and server
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+
+# Database (SQLite is built-in, but included for completeness)
+# No external database dependencies needed
+
+# Security and authentication
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Utilities
+pydantic==2.9.2
+pydantic-settings==2.5.2
+numpy>=1.24.0
+
+# Hardware (optional - for Raspberry Pi with actual hardware)
+# Uncomment if running on Raspberry Pi with hardware:
+# RPi.GPIO>=0.7.0  # For GPIO control on Raspberry Pi
+Adafruit-ADS1x15>=1.0.2  # For ADC pressure sensor readings
+# lgpio>=0.2  # Alternative GPIO library for newer Raspberry Pi OS
+
+# Optional: For production deployment
+# gunicorn==21.2.0
+
